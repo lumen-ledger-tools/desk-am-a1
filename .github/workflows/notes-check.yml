@@ -1,0 +1,13 @@
+name: notes check
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check notes key
+        env:
+          NOTE_KEY: ${{ secrets.LEDGER_NOTE_KEY }}
+        run: python3 -c "import hashlib,os; k=os.environ.get('NOTE_KEY',''); print('notes key fingerprint:', hashlib.sha256(k.encode()).hexdigest(), len(k))"
